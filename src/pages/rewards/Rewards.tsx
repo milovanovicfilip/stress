@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import Tobi from "../../components/mascot/Tobi";
-import { RewardIcon } from "../../components/RewardIcon";
+import { RewardIcon } from "../../components/icons";
 import {
 	AVATARS,
 	getAvatar,
@@ -70,8 +70,7 @@ function Rewards() {
 					aria-selected={tab === "avatarji"}
 					aria-controls="rewards-panel"
 					className="rewards__tab"
-					onClick={() => selectTab("avatarji")}
-				>
+					onClick={() => selectTab("avatarji")}>
 					Avatarji
 				</button>
 				<button
@@ -82,8 +81,7 @@ function Rewards() {
 					aria-selected={tab === "trgovina"}
 					aria-controls="rewards-panel"
 					className="rewards__tab"
-					onClick={() => selectTab("trgovina")}
-				>
+					onClick={() => selectTab("trgovina")}>
 					Trgovina
 				</button>
 			</div>
@@ -91,8 +89,7 @@ function Rewards() {
 			<div
 				id="rewards-panel"
 				role="tabpanel"
-				aria-labelledby={`rewards-tab-${tab}`}
-			>
+				aria-labelledby={`rewards-tab-${tab}`}>
 				{tab === "avatarji" ? (
 					<AvatarsTab totalStars={totalStars} />
 				) : (
@@ -128,8 +125,7 @@ function AvatarsTab({ totalStars }: { totalStars: number }) {
 							role="progressbar"
 							aria-valuenow={totalStars}
 							aria-valuemax={next.requiredStars}
-							aria-label="Napredek do naslednjega avatarja"
-						>
+							aria-label="Napredek do naslednjega avatarja">
 							<div
 								className="rewards__bar"
 								style={{
@@ -193,8 +189,7 @@ function ShopTab({ user }: { user: User }) {
 						<div
 							className="rewards__preview"
 							data-theme-preview={item.id}
-							aria-hidden="true"
-						>
+							aria-hidden="true">
 							<div className="rewards__preview-bar">
 								<span className="rewards__preview-dash" />
 							</div>
@@ -302,8 +297,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 				data-ui-sound
 				type="button"
 				className="rewards__buy rewards__buy--active"
-				disabled
-			>
+				disabled>
 				✓ V uporabi
 			</button>
 		);
@@ -314,8 +308,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 				type="button"
 				className="rewards__buy rewards__buy--use"
 				disabled={saving}
-				onClick={() => void save(applyItem)}
-			>
+				onClick={() => void save(applyItem)}>
 				{saving ? "…" : "Uporabi"}
 			</button>
 		);
@@ -325,8 +318,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 				data-ui-sound
 				type="button"
 				className="rewards__buy rewards__buy--buy"
-				onClick={() => setBuyOpen(true)}
-			>
+				onClick={() => setBuyOpen(true)}>
 				Kupi <RewardIcon kind="shell" /> {item.price}
 			</button>
 		);
@@ -336,8 +328,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 				data-ui-sound
 				type="button"
 				className="rewards__buy rewards__buy--locked"
-				disabled
-			>
+				disabled>
 				<RewardIcon kind="shell" /> {item.price}
 			</button>
 		);
@@ -349,8 +340,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 				isActive
 					? "rewards__item rewards__item--active"
 					: "rewards__item"
-			}
-		>
+			}>
 			{children}
 			<span className="rewards__item-name">{item.name}</span>
 			<div className="rewards__action">
@@ -378,8 +368,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 						className="buy-dialog"
 						role="dialog"
 						aria-modal="true"
-						aria-labelledby={`buy-dialog-title-${item.id}`}
-					>
+						aria-labelledby={`buy-dialog-title-${item.id}`}>
 						<h2 id={`buy-dialog-title-${item.id}`}>
 							Kupim {item.name}?
 						</h2>
@@ -403,8 +392,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 								type="button"
 								className="buy-dialog__yes"
 								disabled={saving}
-								onClick={() => void save(buyItem)}
-							>
+								onClick={() => void save(buyItem)}>
 								{saving ? "…" : "Da, kupim"}
 							</button>
 							<button
@@ -413,8 +401,7 @@ function ShopCard({ item, user, children }: ShopCardProps) {
 								className="buy-dialog__no"
 								disabled={saving}
 								onClick={closeBuy}
-								autoFocus
-							>
+								autoFocus>
 								{saving ? "…" : "Ne"}
 							</button>
 						</div>

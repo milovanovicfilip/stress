@@ -53,6 +53,8 @@ function EditProfile({ user }: { user: AuthUser }) {
 			lastName: String(data.get("lastName") ?? "").trim(),
 			displayName: String(data.get("displayName") ?? "").trim(),
 			avatar: String(data.get("avatar") ?? ""),
+			// Videz se ureja na profilu, ne v tem obrazcu
+			colorMode: profile?.colorMode ?? "system",
 		};
 		if (
 			!newProfile.firstName ||
@@ -164,8 +166,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 						{visibleAvatars.map((avatar) => (
 							<label
 								key={avatar.id}
-								className="edit-profile__avatar"
-							>
+								className="edit-profile__avatar">
 								<input
 									data-ui-sound
 									type="radio"
@@ -185,8 +186,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 								type="button"
 								className="edit-profile__more"
 								aria-label="Prikaži vse avatarje"
-								onClick={() => setDialogOpen(true)}
-							>
+								onClick={() => setDialogOpen(true)}>
 								+{hiddenCount}
 							</button>
 						) : (
@@ -196,8 +196,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 									type="button"
 									className="edit-profile__more"
 									aria-label="Odkleni več avatarjev"
-									onClick={() => navigate("/nagrade")}
-								>
+									onClick={() => navigate("/nagrade")}>
 									🔒
 								</button>
 							)
@@ -219,15 +218,13 @@ function EditProfile({ user }: { user: AuthUser }) {
 							data-ui-sound
 							type="button"
 							className="edit-profile__cancel"
-							onClick={() => navigate("/profil")}
-						>
+							onClick={() => navigate("/profil")}>
 							Prekliči
 						</button>
 						<button
 							data-ui-sound
 							type="submit"
-							className="edit-profile__save"
-						>
+							className="edit-profile__save">
 							{saving ? "Shranjevanje…" : "Shrani"}
 						</button>
 					</div>
@@ -240,8 +237,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 						className="avatar-dialog"
 						role="dialog"
 						aria-modal="true"
-						aria-labelledby="avatar-dialog-title"
-					>
+						aria-labelledby="avatar-dialog-title">
 						<h2 id="avatar-dialog-title">Izberi profilno sliko</h2>
 						<div className="avatar-dialog__grid">
 							{avatars.map((avatar) => (
@@ -258,8 +254,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 									onClick={() => {
 										setSelectedAvatar(avatar.id);
 										setDialogOpen(false);
-									}}
-								>
+									}}>
 									<img src={avatar.image} alt={avatar.name} />
 								</button>
 							))}
@@ -268,8 +263,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 									data-ui-sound
 									type="button"
 									className="avatar-dialog__option avatar-dialog__option--unlock"
-									onClick={() => navigate("/nagrade")}
-								>
+									onClick={() => navigate("/nagrade")}>
 									<span aria-hidden="true">🔒</span>
 									Odkleni več
 								</button>
@@ -280,8 +274,7 @@ function EditProfile({ user }: { user: AuthUser }) {
 							type="button"
 							className="avatar-dialog__close"
 							onClick={() => setDialogOpen(false)}
-							autoFocus
-						>
+							autoFocus>
 							Zapri
 						</button>
 					</div>

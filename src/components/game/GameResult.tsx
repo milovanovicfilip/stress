@@ -1,7 +1,7 @@
 import "./Game.css";
 import type { LessonStars } from "../../models/game";
 import TobiBubble from "../mascot/TobiBubble";
-import { RewardIcon } from "../RewardIcon";
+import { RewardIcon } from "../icons";
 import { plural } from "../../utils/plural";
 
 interface GameResultProps {
@@ -48,8 +48,7 @@ function GameResult({
 				stars !== null && (
 					<span
 						className="game-result__stars"
-						aria-label={`${stars} od 3 zvezdic`}
-					>
+						aria-label={`${stars} od 3 zvezdic`}>
 						{[1, 2, 3].map((n) => (
 							<span
 								key={n}
@@ -58,8 +57,7 @@ function GameResult({
 										? "game-result__star"
 										: "game-result__star game-result__star--off"
 								}
-								aria-hidden="true"
-							>
+								aria-hidden="true">
 								★
 							</span>
 						))}
@@ -106,16 +104,14 @@ function GameResult({
 					type="button"
 					className="game-result__replay"
 					data-ui-sound
-					onClick={onReplay}
-				>
+					onClick={onReplay}>
 					Igraj ponovno
 				</button>
 				<button
 					type="button"
 					className="game-result__back"
 					data-ui-sound
-					onClick={onBack}
-				>
+					onClick={onBack}>
 					Nazaj na lekcijo
 				</button>
 			</div>

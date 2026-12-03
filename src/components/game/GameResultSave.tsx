@@ -62,8 +62,7 @@ function GameResultSave({
 						type="button"
 						data-ui-sound
 						className="game-retry"
-						onClick={() => void retry()}
-					>
+						onClick={() => void retry()}>
 						Poskusi znova
 					</button>
 				</div>

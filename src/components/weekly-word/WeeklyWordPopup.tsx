@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from "react";
+import { CloseIcon } from "../icons";
 import { useWeeklyWord } from "../../hooks/useWeeklyWord";
 import "./WeeklyWord.css";
 
@@ -35,8 +36,7 @@ export default function WeeklyWordPopup({ onClose }: WeeklyWordPopupProps) {
 			onCancel={(event) => {
 				event.preventDefault();
 				onClose();
-			}}
-		>
+			}}>
 			<article className="weekly-word-detail">
 				<header className="weekly-word-detail__header">
 					<div className="weekly-word-detail__heading">
@@ -53,20 +53,8 @@ export default function WeeklyWordPopup({ onClose }: WeeklyWordPopupProps) {
 						className="weekly-word-modal__close"
 						aria-label="Zapri besedo tedna"
 						onClick={onClose}
-						autoFocus
-					>
-						<svg
-							width="24"
-							height="24"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-							aria-hidden="true"
-						>
-							<path d="m6 6 12 12M18 6 6 18" />
-						</svg>
+						autoFocus>
+						<CloseIcon />
 					</button>
 				</header>
 
@@ -87,8 +75,7 @@ export default function WeeklyWordPopup({ onClose }: WeeklyWordPopupProps) {
 
 						<p
 							className="weekly-word-detail__translation"
-							lang="sl"
-						>
+							lang="sl">
 							{word.sl}
 						</p>
 					</div>
@@ -96,8 +83,7 @@ export default function WeeklyWordPopup({ onClose }: WeeklyWordPopupProps) {
 
 				<section
 					className="weekly-word-examples"
-					aria-labelledby={examplesTitleId}
-				>
+					aria-labelledby={examplesTitleId}>
 					<h2 id={examplesTitleId}>Beseda v povedi</h2>
 
 					<div className="weekly-word-example">

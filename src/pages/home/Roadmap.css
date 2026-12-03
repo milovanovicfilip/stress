@@ -3,22 +3,23 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 340px;
 	gap: 24px;
-	max-width: 1120px;
+	max-width: 1160px;
 	margin: 0 auto;
-	padding: 20px 16px;
+	padding: 32px 24px;
 	align-items: start;
 }
 
 /* ---------- Zemljevid ---------- */
 .roadmap__map {
 	position: relative; /* da se pot (svg) postavi čez zemljevid */
-	background: var(--sea-soft);
-	border-radius: 28px;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-xl);
 	padding: 24px 16px 40px;
 	overflow: hidden;
 }
 
-/* Črtkana pot pod otoki */
+/* Črtkana pot pod postajami */
 .roadmap__route {
 	position: absolute;
 	inset: 0;
@@ -30,24 +31,24 @@
 .roadmap__route path {
 	fill: none;
 	stroke: var(--sea);
-	stroke-width: 4;
+	stroke-width: 2;
 	stroke-dasharray: 2 12;
 	stroke-linecap: round;
-	opacity: 0.6;
+	opacity: 0.3;
 }
 
 .roadmap__row {
-	position: relative; /* otoki in naslovi so nad potjo */
+	position: relative; /* postaje in naslovi so nad potjo */
 	display: flex;
 	flex-direction: column;
 }
 
 .roadmap__level {
-	margin: 20px 0 8px;
-	color: var(--sea);
-	font-size: 15px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
+	margin: 24px 0 10px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
 	text-align: center;
 	text-transform: uppercase;
 }
@@ -58,7 +59,7 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 4px;
-	width: 150px;
+	width: 160px;
 	margin: 10px 0;
 }
 
@@ -79,19 +80,22 @@
 
 .stop__island {
 	position: relative;
-	width: 86px;
-	height: 86px;
+	width: 76px;
+	height: 76px;
 	border-radius: 50%;
-	border: 0;
-	font-size: 40px;
+	border: 1px solid var(--line);
+	font-size: 34px;
 	cursor: pointer;
 	background: var(--paper);
-	box-shadow: 0 6px 0 var(--line);
-	transition: transform 0.1s;
+	box-shadow: var(--shadow-sm);
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s;
 }
 
-.stop__island:active:not(:disabled) {
-	transform: translateY(4px);
+.stop__island:hover:not(:disabled) {
+	border-color: var(--sea);
+	box-shadow: var(--shadow-md);
 }
 
 .stop__island:focus-visible {
@@ -102,45 +106,46 @@
 /* Končana lekcija */
 .stop--done .stop__island {
 	background: var(--leaf-soft);
-	box-shadow: 0 6px 0 var(--leaf);
+	border-color: var(--leaf);
 }
 
-/* Trenutna lekcija – rumena in rahlo poskakuje */
+/* Trenutna lekcija */
 .stop--current .stop__island {
-	background: var(--sun);
-	box-shadow: 0 6px 0 #b8860b;
-	animation: bob 2.2s ease-in-out infinite;
+	background: var(--sea-soft);
+	border-color: var(--sea);
+	box-shadow: 0 0 0 4px var(--sea-soft);
 }
 
 /* Zaklenjena lekcija */
 .stop--locked .stop__island {
-	opacity: 0.5;
+	opacity: 0.45;
 	cursor: default;
 }
 
 .stop__now {
 	position: absolute;
-	top: -16px;
+	top: -14px;
 	left: 50%;
 	transform: translateX(-50%);
-	background: var(--ink);
-	color: var(--paper);
-	font-size: 13px;
-	font-weight: 700;
-	padding: 2px 10px;
+	background: var(--sea);
+	color: var(--on-sea);
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
 	border-radius: 999px;
 	white-space: nowrap;
 }
 
 .stop__name {
-	font-weight: 700;
+	font-size: 14px;
+	font-weight: 600;
 	text-align: center;
 }
 
 .stop__stars {
 	display: flex;
 	gap: 2px;
-	font-size: 20px;
+	font-size: 16px;
 }
 
 .star {
@@ -149,12 +154,6 @@
 
 .star--off {
 	color: var(--line);
-}
-
-@keyframes bob {
-	50% {
-		transform: translateY(-6px);
-	}
 }
 
 /* ---------- Stranski stolpec ---------- */
@@ -166,14 +165,14 @@
 
 .card {
 	background: var(--paper);
-	border: 2px solid var(--line);
-	border-radius: 22px;
-	padding: 18px;
-	box-shadow: 0 5px 0 var(--sea-soft);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	padding: 20px;
+	box-shadow: var(--shadow-sm);
 }
 
 .card__title {
-	font-size: 20px;
+	font-size: 18px;
 	margin: 0 0 4px;
 }
 
@@ -183,17 +182,17 @@
 
 /* Kartica s trenutno lekcijo */
 .card__label {
-	font-size: 15px;
-	font-weight: 700;
-	letter-spacing: 0.08em;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--muted);
-	margin: 0 0 8px;
+	margin: 0 0 6px;
 }
 
 .current__title {
-	font-size: 22px;
-	font-weight: 700;
+	font-size: 20px;
+	font-weight: 600;
 }
 
 .card .current__subtitle {
@@ -201,25 +200,23 @@
 	margin-bottom: 16px;
 }
 
-/* Velik zelen gumb, ki se ob kliku "pritisne" */
+/* Primarni gumb */
 .start-button {
 	width: 100%;
-	padding: 14px;
+	padding: 12px 16px;
 	border: 0;
-	border-radius: 18px;
-	background: var(--leaf);
-	color: var(--paper);
+	border-radius: var(--radius-md);
+	background: var(--sea);
+	color: var(--on-sea);
 	font-family: inherit;
-	font-size: 22px;
-	font-weight: 700;
+	font-size: 16px;
+	font-weight: 600;
 	cursor: pointer;
-	box-shadow: 0 6px 0 #1f6b2f;
-	transition: transform 0.1s;
+	transition: filter 0.15s;
 }
 
-.start-button:active {
-	transform: translateY(4px);
-	box-shadow: 0 2px 0 #1f6b2f;
+.start-button:hover {
+	filter: brightness(0.95);
 }
 
 .start-button:focus-visible {
@@ -228,35 +225,28 @@
 }
 
 .progress {
-	height: 14px;
-	background: var(--sea-soft);
+	height: 8px;
+	background: var(--line);
 	border-radius: 999px;
 	overflow: hidden;
-	margin-top: 8px;
+	margin-top: 10px;
 }
 
 .progress__fill {
 	height: 100%;
-	background: var(--leaf);
-	border-radius: 999px;
+	background: var(--sea);
+	border-radius: inherit;
 }
 
 /* Na telefonu stolpca postavimo enega pod drugega */
 @media (max-width: 760px) {
 	.roadmap {
 		grid-template-columns: 1fr;
+		padding: 20px 16px;
 	}
 
 	.roadmap__side {
 		order: -1;
 		/* pozdrav naj bo na vrhu */
-	}
-}
-
-/* Spoštujemo nastavitev "manj gibanja" */
-@media (prefers-reduced-motion: reduce) {
-	* {
-		animation: none !important;
-		transition: none !important;
 	}
 }

@@ -130,8 +130,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 						stopFeedback();
 						play(question.word);
 					}}
-					aria-label="Predvajaj besedo"
-				>
+					aria-label="Predvajaj besedo">
 					<span className="listening__sound-icon">
 						<img
 							src={openmoji("1F50A")}
@@ -157,8 +156,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 			<div
 				className="listening__options"
 				role="group"
-				aria-label="Izberi sliko"
-			>
+				aria-label="Izberi sliko">
 				{question.options.map((option) => {
 					const isWrong = wrong.includes(option.id);
 					const isCorrect = picked === option.id;
@@ -172,8 +170,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 							className={className}
 							aria-label={`Slika: ${option.sl}`}
 							disabled={picked !== null || isWrong}
-							onClick={() => handlePick(option.id)}
-						>
+							onClick={() => handlePick(option.id)}>
 							<img
 								src={option.imageSrc}
 								alt=""
@@ -182,8 +179,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 							/>
 							<span
 								className="listening__mark"
-								aria-hidden="true"
-							>
+								aria-hidden="true">
 								{isCorrect ? "✓" : isWrong ? "✗" : ""}
 							</span>
 						</button>

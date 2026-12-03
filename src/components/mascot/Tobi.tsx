@@ -950,8 +950,7 @@ export function Tobi({
 			height={size}
 			className={className}
 			role="img"
-			aria-label="Tobi"
-		>
+			aria-label="Tobi">
 			{ARMS[mood]}
 			{BODY}
 			{HEAD}

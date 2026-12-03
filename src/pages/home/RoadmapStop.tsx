@@ -28,8 +28,7 @@ function RoadmapStop({
 				data-ui-sound
 				disabled={isLocked}
 				onClick={() => onSelect(lesson.id)}
-				aria-label={`${lesson.title} (${lesson.titleSl})`}
-			>
+				aria-label={`${lesson.title} (${lesson.titleSl})`}>
 				{status === "current" && (
 					<span className="stop__now">Tukaj si</span>
 				)}
@@ -52,14 +51,12 @@ function RoadmapStop({
 			{status === "done" && (
 				<span
 					className="stop__stars"
-					aria-label={`${stars} od 3 zvezdic`}
-				>
+					aria-label={`${stars} od 3 zvezdic`}>
 					{[1, 2, 3].map((n) => (
 						<span
 							key={n}
 							className={n <= stars ? "star" : "star star--off"}
-							aria-hidden="true"
-						>
+							aria-hidden="true">
 							★
 						</span>
 					))}

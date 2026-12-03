@@ -72,8 +72,7 @@ export default function AccountPage({ user }: { user: User }) {
 						onClick={() => {
 							setProfileError("");
 							setAttempt((value) => value + 1);
-						}}
-					>
+						}}>
 						Poskusi znova
 					</button>
 				</>
@@ -87,8 +86,7 @@ export default function AccountPage({ user }: { user: User }) {
 				data-ui-sound
 				className="auth-button"
 				onClick={handleLogOut}
-				disabled={signingOut}
-			>
+				disabled={signingOut}>
 				{signingOut ? "Odjavljanje…" : "Odjavi se"}
 			</button>
 		</section>

@@ -106,8 +106,7 @@ export default function AuthPage({ submitting, onSubmit }: AuthPageProps) {
 								{FREE_AVATARS.map((avatar, index) => (
 									<label
 										key={avatar.id}
-										className="auth-avatar"
-									>
+										className="auth-avatar">
 										<input
 											data-ui-sound
 											type="radio"
@@ -177,8 +176,7 @@ export default function AuthPage({ submitting, onSubmit }: AuthPageProps) {
 					className="auth-link"
 					type="button"
 					onClick={switchMode}
-					disabled={submitting}
-				>
+					disabled={submitting}>
 					{isRegistration ? "Prijavi se" : "Registriraj se"}
 				</button>
 			</p>
