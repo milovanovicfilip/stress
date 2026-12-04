@@ -19,10 +19,10 @@ and earn rewards to personalize their experience.
 
 - 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
 - 🎮 **Four activities in every lesson:**
-  - **Match:** connect English words with their meanings.
-  - **Memory:** match words and pictures in a memory game.
-  - **Listening:** listen to a word and select the matching picture.
-  - **Fill in the Blank:** complete missing words.
+    - **Match:** connect English words with their meanings.
+    - **Memory:** match words and pictures in a memory game.
+    - **Listening:** listen to a word and select the matching picture.
+    - **Fill in the Blank:** complete missing words.
 - 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
   usage examples.
 - 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
@@ -98,7 +98,8 @@ The settings for each recording are saved in `scripts/audio-manifest.json`.
 
 ### ✅ Checks
 
-- `npm run check` - formatting, linting, and build.
+- `npm run check` - formatting, linting, contrast, and build.
+- `npm run contrast:check` - WCAG AA contrast of the light, dark, and shop-theme tokens.
 - `npm run format` - format files.
 
 ## 🔗 Sources and acknowledgements
@@ -106,17 +107,17 @@ The settings for each recording are saved in `scripts/audio-manifest.json`.
 Third-party assets remain subject to their respective licenses and terms.
 The references below do not imply endorsement by their authors or publishers.
 
-### Atkinson Hyperlegible - font
+### Inter and Lora - fonts
 
-The application uses
-[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible?preview.script=Latn),
-a typeface developed for the Braille Institute with an emphasis on
-distinguishing letterforms and improving readability.
+The application uses [Inter](https://fonts.google.com/specimen/Inter) for the
+interface and [Lora](https://fonts.google.com/specimen/Lora) for reading
+content and examples. Both are bundled locally in `src/assets/fonts/`.
 
 - **Source:** Google Fonts.
 - **License:** SIL Open Font License 1.1.
 - **Project and license information:**
-  [Atkinson Hyperlegible font project](https://github.com/googlefonts/atkinson-hyperlegible).
+  [Inter](https://github.com/rsms/inter),
+  [Lora](https://github.com/cyrealtype/Lora-Cyrillic).
 
 ### OpenMoji - emoji illustrations and icons
 

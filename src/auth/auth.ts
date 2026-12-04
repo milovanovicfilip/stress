@@ -19,12 +19,13 @@ import {
 	type User as AppUser,
 	type UserProfile,
 } from "../models/user";
+import { DEFAULT_COLOR_MODE, isColorMode } from "../theme/colorMode";
 import { loadLessonProgress } from "../services/progress";
 import { loadShop } from "../services/shop";
 
 export async function ensureUserProfile(
 	user: User,
-	newProfile?: UserProfile,
+	newProfile?: Omit<UserProfile, "colorMode">,
 ): Promise<UserProfile> {
 	const reference = doc(db, "users", user.uid);
 
@@ -38,14 +39,19 @@ export async function ensureUserProfile(
 				lastName: (data.lastName as string | undefined) ?? "",
 				displayName: (data.displayName as string | undefined) ?? "",
 				avatar: (data.avatar as string | undefined) ?? AVATARS[0].id,
+				colorMode: isColorMode(data.colorMode)
+					? data.colorMode
+					: DEFAULT_COLOR_MODE,
 			};
 		}
 
-		const profile = newProfile ?? {
+		const profile: UserProfile = {
 			firstName: "",
 			lastName: "",
 			displayName: user.displayName || "",
 			avatar: AVATARS[0].id,
+			...newProfile,
+			colorMode: DEFAULT_COLOR_MODE,
 		};
 		transaction.set(reference, {
 			...profile,
@@ -70,7 +76,7 @@ export async function loadUser(user: User): Promise<AppUser> {
 }
 
 export async function register(
-	profile: UserProfile,
+	profile: Omit<UserProfile, "colorMode">,
 	email: string,
 	password: string,
 ) {

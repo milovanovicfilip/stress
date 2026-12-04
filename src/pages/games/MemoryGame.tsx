@@ -161,8 +161,7 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 				aria-label={isSolved ? `${label}, najden par` : label}
 				aria-pressed={isOpen}
 				aria-disabled={isUnavailable}
-				onClick={() => handleFlip(card)}
-			>
+				onClick={() => handleFlip(card)}>
 				<span className="memory__card-inner" aria-hidden="true">
 					<span className="memory__face memory__back">
 						<img
@@ -214,8 +213,7 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 						onClick={() => {
 							stopFeedback();
 							if (lastWord) play(lastWord);
-						}}
-					>
+						}}>
 						Poslušaj znova
 					</button>
 				</div>
@@ -223,8 +221,7 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 			<div
 				className="memory__board"
 				role="group"
-				aria-label="Kartice za igro spomin"
-			>
+				aria-label="Kartice za igro spomin">
 				{cards.map(renderCard)}
 			</div>
 		</main>

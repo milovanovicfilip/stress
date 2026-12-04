@@ -90,8 +90,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 			<section
 				className="lesson__words"
 				aria-label="Besede"
-				style={{ "--columns": columns } as CSSProperties}
-			>
+				style={{ "--columns": columns } as CSSProperties}>
 				{words.map((word) => (
 					<div key={word.id} className="word-card">
 						{word.imageSrc && (
@@ -111,8 +110,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 									: "word-card__say"
 							}
 							onClick={() => play(word)}
-							aria-label={`Poslušaj: ${word.en}`}
-						>
+							aria-label={`Poslušaj: ${word.en}`}>
 							<img
 								src={openmoji("1F50A")}
 								alt=""
@@ -185,8 +183,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 						<div key={game.id} className="game-card">
 							<span
 								className="game-card__icon"
-								style={{ background: game.color }}
-							>
+								style={{ background: game.color }}>
 								<img
 									src={game.icon}
 									alt=""
@@ -205,8 +202,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 										stars === null
 											? undefined
 											: `${stars} od 3 zvezdic`
-									}
-								>
+									}>
 									{stars !== null &&
 										[1, 2, 3].map((n) => (
 											<span
@@ -216,8 +212,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 													n <= stars
 														? "game-card__star--earned"
 														: undefined
-												}
-											>
+												}>
 												★
 											</span>
 										))}
@@ -229,8 +224,7 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 										navigate(
 											`/lekcija/${lesson.id}/igra/${game.id}`,
 										)
-									}
-								>
+									}>
 									Igraj
 								</button>
 							</div>

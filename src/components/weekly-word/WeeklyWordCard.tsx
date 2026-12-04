@@ -27,8 +27,7 @@ export default function WeeklyWordCard() {
 					type="button"
 					className="start-button"
 					aria-haspopup="dialog"
-					onClick={() => setIsOpen(true)}
-				>
+					onClick={() => setIsOpen(true)}>
 					Odkrij besedo
 				</button>
 			</div>

@@ -107,8 +107,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 						picked !== null
 							? "fill__blank fill__blank--done"
 							: "fill__blank"
-					}
-				>
+					}>
 					{picked ?? "?"}
 				</span>
 				{after}
@@ -127,8 +126,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 							key={option}
 							className={className}
 							disabled={picked !== null || isWrong}
-							onClick={() => handlePick(option)}
-						>
+							onClick={() => handlePick(option)}>
 							{option}
 							{isWrong && " ✗"}
 						</button>
@@ -145,8 +143,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 						onClick={() => {
 							stopFeedback();
 							play(getGrammarAudioId(lesson.id, question.id));
-						}}
-					>
+						}}>
 						Poslušaj znova
 					</button>
 				</div>

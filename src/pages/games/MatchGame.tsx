@@ -129,8 +129,7 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 				className={className}
 				disabled={isSolved}
 				aria-pressed={isSelected}
-				onClick={() => handleSelect(column, word.id)}
-			>
+				onClick={() => handleSelect(column, word.id)}>
 				{column === "en" ? word.en : word.sl}
 			</button>
 		);
@@ -169,8 +168,7 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 						onClick={() => {
 							stopFeedback();
 							if (lastWord) play(lastWord);
-						}}
-					>
+						}}>
 						Poslušaj znova
 					</button>
 				</div>

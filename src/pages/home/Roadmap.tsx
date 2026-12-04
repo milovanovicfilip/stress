@@ -59,8 +59,7 @@ function Roadmap({
 			<section
 				ref={mapRef}
 				className="roadmap__map"
-				aria-label="Pot učenja"
-			>
+				aria-label="Pot učenja">
 				<svg className="roadmap__route" aria-hidden="true">
 					<path d={path} />
 				</svg>
@@ -113,8 +112,7 @@ function Roadmap({
 						<button
 							className="start-button"
 							data-ui-sound
-							onClick={() => onSelectLesson(currentLesson.id)}
-						>
+							onClick={() => onSelectLesson(currentLesson.id)}>
 							{progress[currentLesson.id]
 								? "Nadaljuj lekcijo"
 								: "Začni lekcijo"}

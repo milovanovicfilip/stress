@@ -25,8 +25,7 @@ function GameHeader({ title, done, total }: GameHeaderProps) {
 				aria-valuemin={0}
 				aria-valuemax={total}
 				aria-valuenow={done}
-				aria-label="Napredek"
-			>
+				aria-label="Napredek">
 				<div
 					className="game-header__bar"
 					style={{ width: `${percent}%` }}
